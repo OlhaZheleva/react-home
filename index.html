@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework 1 / Olha Zhelieva </title>
+  <!-- Підключаємо React -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <!-- Підключаємо ReactDOM -->
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <!-- Babel для підтримки JSX -->
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+
+    // Задача 1 
+    function PassengersTransportation() {
+      const [passengers, setPassengers] = React.useState(0)
+
+      function handlerYearChange(event) {
+        setPassengers(parseInt(event.target.value))
+      }
+
+      function buses() {
+        return Math.ceil(passengers / 20)
+      }
+
+      function water() {
+        return passengers * 2
+      }
+
+      function sandwiches() {
+        return passengers * 3
+      }
+
+      return (
+        <div>
+          <h1>Home work</h1>
+          <div>
+            <h2>Task 1</h2>
+            <label>
+              Enter the number of passengers: {' '}
+              <input type="number" value={passengers} onChange={handlerYearChange} />
+            </label>
+            <div>
+              <p>To transport {passengers} passengers, you must have:</p>
+              <p>{buses()} buses</p>
+              <p>{water()} bottles of water</p>
+              <p>{sandwiches()} sandwiches</p>
+            </div>
+          </div>
+          <hr />
+        </div>
+      )
+
+    }
+
+    // Задача 2. 
+
+    function WearToSeson() {
+      const [month, setMonth] = React.useState('')
+
+      function handlerWear(event) { 
+
+      }
+
+      return (
+        <div>
+          <h2>Task 2 </h2>
+          <div>
+            <label>
+              Enter the number of month: {' '}
+              <input type="number" max='12' min='1' value={month} onChange={handlerWear} />
+            </label>
+          </div>
+        </div>
+      )
+
+    }
+
+    // Задача 4. “Рахунок у банку”
+    function BankAcout() {
+      const [balance, setBalance] = React.useState(0)
+      const [withdraw, setWithdraw] = React.useState('')
+      const [deposit, setDeposit] = React.useState('')
+      const [fee, setFee] = React.useState('')
+      const [lastOperation, setLastOperation] = React.useState('null');
+      const balanceDollar = (balance / 42.25).toFixed(2)
+      const balanceEuro = (balance / 48.67).toFixed(2)
+
+
+      function withdrawCash() {
+        if (withdraw < 0) {
+          return alert('Not allowed: payment amount must be greater than 0');
+        }
+        if (withdraw > balance) {
+          return alert('Not allowed: insufficient funds');
+        }
+        const feeAmount = withdraw * 0.03
+        setBalance(prevBalance => prevBalance - withdraw - feeAmount)
+        setFee(feeAmount)
+        setWithdraw('')
+        setLastOperation('withdraw')
+      }
+
+      function topUpAccount() {
+        if (deposit < 0) {
+          alert('Not allowed: payment amount must be greater than 0')
+        } else {
+          const feeAmount = deposit * 0.03
+          setBalance((prevBalance) => prevBalance + Number(deposit) - feeAmount)
+          setDeposit('')
+          setFee(feeAmount)
+          setLastOperation('deposit')
+        }
+      }
+
+
+      return (
+        <div>
+          <h2>Task 4. Bank account</h2>
+          <p>In your accout <span
+            style={{
+              color: lastOperation === 'withdraw' ? 'red' : lastOperation === 'deposit' ? 'green' : 'black',
+            }}
+          >{balance}</span> UAH</p>
+          <div>
+            <label>
+              Top up your account
+              <input
+                type="number" min="0"
+                value={deposit}
+                onChange={(e) => setDeposit(e.target.value)}
+              />
+            </label>
+            <button onClick={topUpAccount}>Confirm</button>
+          </div>
+          <br />
+          <div>
+            <label>
+              Withdraw cash
+              <input
+                type="number" min="0"
+                value={withdraw}
+                onChange={(e) => setWithdraw(e.target.value)}
+              />
+            </label>
+            <button onClick={withdrawCash}>Confirm</button>
+            <p>* maximum withdrawa amount {balance} UAH</p>
+          </div>
+          <p>transaction fee : {fee}  UAH</p>
+          <div>
+            <p>Foreign exchange balance:</p>
+            <p style={{
+              color: balanceDollar < 100 ? 'red' : 'green'
+            }}>{balanceDollar} USD</p>
+            <p style={{
+              color: balanceEuro < 100 ? 'red' : 'green'
+            }}>{balanceEuro} EUR</p>
+          </div>
+        </div>
+
+      )
+    }
+
+
+
+    // Головний компонент App
+    function App() {
+      return (
+        <div>
+          <PassengersTransportation />
+          <BankAcout />
+          <WearToSeson />
+        </div>
+      )
+    }
+
+    // Рендеримо компонент App у DOM
+    ReactDOM.render(<App />, document.getElementById('root'))
+  </script>
+</body>
+
+</html>
